@@ -1,0 +1,1421 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERIAVITAL | Consultorio Virtual de Estimulación Cognitiva</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    colors: {
+                        geria: {
+                            navy: '#1B3B6F',
+                            navyDark: '#12294E',
+                            green: '#1E8E68',
+                            greenDark: '#156A4D',
+                            greenLight: '#E8F6F1',
+                            gold: '#C89D3C',
+                            goldLight: '#FDF6E2',
+                            cream: '#F9F8F4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html.font-normal { font-size: 16px; }
+        html.font-large { font-size: 19px; }
+        html.font-xlarge { font-size: 22px; }
+        body { background-color: #F9F8F4; color: #1E293B; }
+        .tab-active {
+            background-color: #1B3B6F !important;
+            color: #FFFFFF !important;
+            border-color: #1B3B6F !important;
+            box-shadow: 0 4px 12px rgba(27, 59, 111, 0.22);
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-cert-area, #printable-cert-area * { visibility: visible; }
+            #printable-cert-area { position: fixed; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-geria-greenLight selection:text-geria-navy">
+
+    <!-- BARRA DE ACCESIBILIDAD Y IDIOMA -->
+    <div class="bg-geria-navyDark text-white py-2 px-4 text-xs sm:text-sm sticky top-0 z-50 shadow">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Tamaño de letra -->
+            <div class="flex items-center gap-1.5">
+                <span class="text-blue-200 font-semibold hidden sm:inline">Letra:</span>
+                <button type="button" onclick="setFontSize('normal')" id="btn-font-normal" class="px-2.5 py-1 rounded-lg bg-geria-green font-bold text-white transition">Normal</button>
+                <button type="button" onclick="setFontSize('large')" id="btn-font-large" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-white transition">Grande</button>
+                <button type="button" onclick="setFontSize('xlarge')" id="btn-font-xlarge" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-white transition">Extra</button>
+            </div>
+
+            <!-- Idioma Español / Quechua / Aymara -->
+            <div class="flex items-center gap-1.5">
+                <span class="text-blue-200 font-semibold hidden sm:inline">Idioma:</span>
+                <button type="button" onclick="changeLanguage('es')" id="lang-es" class="px-2.5 py-1 rounded-lg bg-white text-geria-navy font-extrabold transition">Español</button>
+                <button type="button" onclick="changeLanguage('qu')" id="lang-qu" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">Quechua</button>
+                <button type="button" onclick="changeLanguage('ay')" id="lang-ay" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">Aymara</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABECERA PRINCIPAL GERIAVITAL -->
+    <header class="bg-white border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3">
+                <!-- Logo oficial cabecita con hojas GERIAVITAL -->
+                <div class="w-12 h-12 rounded-2xl bg-geria-greenLight border border-geria-green/25 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M33 8 C20 8, 13 18, 14 30 C14 35, 11 39, 11 41 C11 43, 14 43, 15 44 C15 48, 17 51, 22 51 L25 51 L25 57 L43 57 L43 44 C49 39, 51 31, 49 22 C47 13, 41 8, 33 8 Z" fill="#1B3B6F"/>
+                        <path d="M31 12 C23 13, 18 20, 19 29 C26 29, 32 23, 33 14 C32 13, 31.5 12, 31 12 Z" fill="#1E8E68"/>
+                        <path d="M36 16 C34 24, 38 31, 45 31 C46 23, 42 17, 36 16 Z" fill="#34D399"/>
+                        <path d="M24 33 C28 36, 36 36, 40 32" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-geria-navy leading-none">GERIAVITAL</span>
+                    <span class="block text-[11px] font-bold tracking-widest text-geria-green uppercase mt-1">Desde 2026 • Bienestar Cognitivo</span>
+                </div>
+            </a>
+
+            <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                <a href="#panfletos" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition" data-i18n="navGuide">Guía Visual</a>
+                <a href="#acompanamiento" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition" data-i18n="navCare">Acompañamiento</a>
+                <a href="#modulos-juegos" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition" data-i18n="navModules">4 Módulos</a>
+                <a href="#podcast-section" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">Podcast</a>
+                <a href="#somos-geriavital" class="px-3 py-2 rounded-xl bg-geria-navy text-white hover:bg-geria-navyDark transition">Somos GERIAVITAL</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. PORTADA ACOGEDORA -->
+    <section class="py-10 sm:py-14 px-4 bg-gradient-to-b from-white to-geria-cream border-b border-slate-200/70">
+        <div class="max-w-5xl mx-auto text-center space-y-5">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-geria-greenLight text-geria-greenDark font-extrabold text-xs sm:text-sm border border-geria-green/20">
+                <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                <span data-i18n="heroBadge">Consultorio Virtual de Estimulación Cognitiva</span>
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-geria-navy tracking-tight leading-tight" data-i18n="heroTitle">
+                Mantente activo: un espacio pensado para acompañarte y cuidar tu mente cada día
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="heroDesc">
+                Ejercicios sencillos, guías visuales en Español, Quechua y Aymara, audios relajantes y juegos a tu propio ritmo para fortalecer tu memoria, atención y bienestar diario desde casa.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <a href="#panfletos" class="px-6 py-3.5 rounded-2xl bg-geria-navy hover:bg-geria-navyDark text-white font-extrabold shadow-md inline-flex items-center gap-2 transition">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span data-i18n="heroBtnGuide">Ver Guía Visual Primero</span>
+                </a>
+                <a href="#modulos-juegos" class="px-6 py-3.5 rounded-2xl bg-geria-green hover:bg-geria-greenDark text-white font-extrabold shadow-md inline-flex items-center gap-2 transition">
+                    <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    <span data-i18n="heroBtnModules">Ir a los 4 Módulos</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. GUÍA VISUAL DE ESTIMULACIÓN COGNITIVA (PANFLETOS + FICHA IMPRIMIBLE) -->
+    <section id="panfletos" class="py-12 px-4">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-geria-green" data-i18n="guideTag">Información Clara y Confiable</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-geria-navy mt-1" data-i18n="guideTitle">Guía Visual de Estimulación Cognitiva</h2>
+                </div>
+                <button type="button" onclick="openPrintableSheetModal()" class="px-5 py-3 rounded-2xl bg-geria-gold hover:bg-amber-600 text-white font-extrabold text-sm shadow inline-flex items-center gap-2 transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span data-i18n="btnPrintSheet">Ficha para Imprimir (Según Idioma)</span>
+                </button>
+            </div>
+
+            <!-- Pestañas de la Guía Visual -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="selectPamphletTab('que-es')" id="tab-que-es" class="pamphlet-tab tab-active px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold transition" data-i18n="tabWhat">¿Qué es?</button>
+                <button type="button" onclick="selectPamphletTab('importancia')" id="tab-importancia" class="pamphlet-tab px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50 transition" data-i18n="tabImportance">¿Por qué es importante?</button>
+                <button type="button" onclick="selectPamphletTab('beneficios')" id="tab-beneficios" class="pamphlet-tab px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50 transition" data-i18n="tabBenefits">Beneficios</button>
+                <button type="button" onclick="selectPamphletTab('recomendaciones')" id="tab-recomendaciones" class="pamphlet-tab px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50 transition" data-i18n="tabRecs">Recomendaciones y Cuidado</button>
+                <button type="button" onclick="selectPamphletTab('alertas')" id="tab-alertas" class="pamphlet-tab px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50 transition" data-i18n="tabAlerts">Señales de Alerta</button>
+            </div>
+
+            <!-- Contenedor de la Tarjeta Activa -->
+            <div id="pamphlet-content-card" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- 3. ACOMPAÑAMIENTO INTEGRAL Y PRIVACIDAD -->
+    <section id="acompanamiento" class="py-10 px-4 bg-white border-y border-slate-200/80">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-geria-navy font-extrabold text-xs">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-geria-green"></i>
+                    <span data-i18n="careBadge">Acompañamiento Seguro y Gratuito</span>
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-geria-navy" data-i18n="careTitle">Acompañamiento Integral para el Adulto Mayor</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="careDesc">
+                    GERIAVITAL es una iniciativa educativa y de bienestar creada para apoyar la autonomía y la mente activa. No pide dinero ni reemplaza al médico: cada ejercicio es gratuito, privado y pensado para hacerse con calma o junto a un familiar.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button type="button" onclick="openRegistrationModal()" class="px-5 py-3 rounded-2xl bg-geria-navy hover:bg-geria-navyDark text-white font-extrabold text-sm shadow inline-flex items-center gap-2 transition">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span id="btn-register-label" data-i18n="btnStartReg">Comenzar mis Actividades (Registro)</span>
+                    </button>
+                    <button type="button" onclick="openPrivateEffortModal()" class="px-5 py-3 rounded-2xl bg-geria-greenLight hover:bg-emerald-100 text-geria-greenDark font-extrabold text-sm border border-geria-green/30 inline-flex items-center gap-2 transition">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span data-i18n="btnMyEffort">Mi Esfuerzo Privado</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-geria-cream rounded-3xl p-6 border border-slate-200 space-y-3">
+                <h3 class="font-extrabold text-geria-navy text-base flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-geria-gold"></i>
+                    <span>¿Cómo funciona tu ruta?</span>
+                </h3>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                    <li class="flex items-start gap-2"><span class="font-extrabold text-geria-green">1.</span><span>Te registras con tu nombre y un correo para guardar tu avance privado.</span></li>
+                    <li class="flex items-start gap-2"><span class="font-extrabold text-geria-green">2.</span><span>Avanzas paso a paso por los <strong>4 Módulos Cognitivos</strong> a tu propio ritmo.</span></li>
+                    <li class="flex items-start gap-2"><span class="font-extrabold text-geria-green">3.</span><span>Al completar los 4 módulos, se ilumina tu <strong>Certificado Dorado</strong> con tu nombre y fecha, y se envía tu progreso y PDF desde <strong>geriavital40@gmail.com</strong>.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LOS 4 MÓDULOS COGNITIVOS + CERTIFICADO DORADO -->
+    <section id="modulos-juegos" class="py-12 px-4">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-geria-green">Ruta Progresiva sin Límite de Tiempo</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-geria-navy mt-1" data-i18n="modulesTitle">Módulos de Estimulación Cognitiva</h2>
+                </div>
+                <div id="session-pill" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 shadow-sm">
+                    Participante: <span id="session-name-display" class="text-geria-navy font-extrabold">Invitado (Sin registrar)</span>
+                </div>
+            </div>
+
+            <!-- Grid de los 4 Módulos -->
+            <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <!-- Apartado del Certificado (Gris al inicio -> Dorado al completar los 4 módulos) -->
+            <div id="certificate-unlock-card" class="rounded-3xl p-6 sm:p-8 border-2 border-slate-300 bg-slate-200/70 text-slate-600 transition-all duration-500">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div id="cert-icon-box" class="w-14 h-14 rounded-2xl bg-slate-300 text-slate-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <span id="cert-status-badge" class="inline-block px-3 py-0.5 rounded-full bg-slate-300 text-slate-700 text-xs font-extrabold uppercase tracking-wider">Bloqueado • Completa los 4 módulos</span>
+                            <h3 id="cert-card-title" class="text-xl sm:text-2xl font-extrabold text-slate-700 mt-1">Certificado Oficial de Ganador/a GERIAVITAL</h3>
+                            <p id="cert-card-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5">Al finalizar los 4 módulos, este apartado se volverá dorado y generará tu diploma personalizado con tu nombre y fecha.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-open-certificate" onclick="openCertificateModal()" disabled
+                            class="px-6 py-3.5 rounded-2xl bg-slate-400 text-white font-extrabold text-sm cursor-not-allowed inline-flex items-center gap-2 transition">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span>Ver Certificado</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PODCAST Y CÁPSULAS DE AUDIO (ESPAÑOL DISPONIBLE, QUECHUA/AYMARA PRÓXIMAMENTE) -->
+    <section id="podcast-section" class="py-12 px-4 bg-white border-t border-slate-200/80">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-geria-green">Escucha y Aprende</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-geria-navy mt-1">Podcast y Cápsulas de Bienestar</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Episodio en Español -->
+                <div class="lg:col-span-7 bg-geria-cream rounded-3xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-geria-green text-white text-xs font-extrabold">Disponible en Español</span>
+                        <span class="text-xs font-bold text-slate-500">Episodio 1 • Gimnasio Mental</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-geria-navy">La memoria viva: neuroplasticidad y estimulación cognitiva con GERIAVITAL</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Conversación amena sobre cómo nuestro cerebro sigue creando conexiones a lo largo de toda la vida y por qué ejercitar la mente desde casa fortalece nuestra autonomía.
+                    </p>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                        <audio id="podcast-audio-player" controls class="w-full">
+                            <source src="El_gimnasio_mental_del_proyecto_NOVA.m4a" type="audio/mp4">
+                        </audio>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <button type="button" onclick="togglePodcastSpeech()" id="btn-podcast-tts" class="px-4 py-2 rounded-xl bg-geria-navy hover:bg-geria-navyDark text-white text-xs font-extrabold inline-flex items-center gap-2 transition">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <span>Escuchar Resumen Narrado</span>
+                            </button>
+                            <button type="button" onclick="togglePodcastTranscript()" class="text-xs font-extrabold text-geria-greenDark hover:underline">
+                                <span id="podcast-transcript-btn-label">Ver resumen y puntos clave del episodio</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="podcast-transcript-box" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
+                        <p><strong>Puntos clave del episodio:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Neuroplasticidad:</strong> Cumplir años no significa dejar de aprender; el cerebro mantiene la capacidad de crear nuevas conexiones.</li>
+                            <li><strong>Gimnasio Mental Accesible:</strong> Llevar ejercicios visuales y de memoria al hogar evita barreras de transporte.</li>
+                            <li><strong>Bienestar Integral:</strong> Los juegos complementan una buena alimentación, descanso, movimiento físico y vínculos familiares.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Próximamente en Quechua y Aymara -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="rounded-3xl p-5 bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Próximamente • Quechua</span>
+                            <i data-lucide="clock" class="w-4 h-4 text-slate-400"></i>
+                        </div>
+                        <h4 class="font-extrabold text-geria-navy text-base">Yuyayniinchis Allin Kawsaypaq</h4>
+                        <p class="text-xs text-slate-600">Cápsula de audio en Quechua sobre el cuidado de la memoria y la vida en comunidad. En preparación.</p>
+                    </div>
+
+                    <div class="rounded-3xl p-5 bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Próximamente • Aymara</span>
+                            <i data-lucide="clock" class="w-4 h-4 text-slate-400"></i>
+                        </div>
+                        <h4 class="font-extrabold text-geria-navy text-base">Amuyu Ch'amanchawi</h4>
+                        <p class="text-xs text-slate-600">Cápsula de audio en Aymara para acompañar las actividades cognitivas en familia. En preparación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SOMOS GERIAVITAL: VIDEO ANUNCIO + IMAGEN DE ACOMPAÑAMIENTO + CONTACTO OFICIAL -->
+    <section id="somos-geriavital" class="py-12 px-4 bg-white border-t border-slate-200/80">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-geria-green">Conócenos y Contáctanos</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-geria-navy mt-1">Somos GERIAVITAL</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Columna izquierda: Video Tipo Anuncio GERIAVITAL -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="rounded-2xl bg-gradient-to-br from-geria-navy to-geria-navyDark text-white p-5 space-y-3 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Video Anuncio Oficial</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">GERIAVITAL • 0:59</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden bg-slate-950 border-2 border-emerald-400/40 shadow-inner relative">
+                            <video id="geriavital-promo-video" controls playsinline preload="metadata"
+                                   onerror="document.getElementById('geriavital-promo-video').classList.add('hidden'); document.getElementById('geriavital-video-stage').classList.remove('hidden');"
+                                   class="w-full aspect-[9/16] max-h-[420px] mx-auto bg-black object-contain">
+                                <source src="La_memoria_merece_seguir_activa_2.mp4" type="video/mp4">
+                                <source src="La_memoria_merece_seguir_activa.mp4" type="video/mp4">
+                            </video>
+
+                            <!-- Escenario visual del video anuncio (respaldo automático con narración en la vista previa web) -->
+                            <div id="geriavital-video-stage" class="hidden w-full aspect-[9/16] max-h-[420px] mx-auto bg-gradient-to-b from-[#F5EFE6] via-[#FAF7F2] to-[#E8F3EE] text-slate-900 flex flex-col justify-between p-4 relative select-none">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-geria-navy bg-white/85 px-3 py-1.5 rounded-full shadow-sm">
+                                    <span>GERIAVITAL • Anuncio</span>
+                                    <span id="gv-video-timer">00:00 / 00:59</span>
+                                </div>
+
+                                <div class="flex-1 flex flex-col items-center justify-center text-center px-2 my-2">
+                                    <div class="w-40 h-40 rounded-3xl bg-white shadow-md border border-amber-200/80 flex items-center justify-center mb-3 p-3">
+                                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="60" cy="60" r="54" fill="#FEF3C7"/>
+                                            <circle cx="60" cy="44" r="18" fill="#FDE68A"/>
+                                            <path d="M42 40 C42 26, 78 26, 78 40 C75 33, 45 33, 42 40 Z" fill="#CBD5E1"/>
+                                            <circle cx="54" cy="43" r="2" fill="#1E293B"/>
+                                            <circle cx="66" cy="43" r="2" fill="#1E293B"/>
+                                            <path d="M54 50 Q60 55 66 50" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                            <path d="M34 94 C34 72, 86 72, 86 94" fill="#1E8E68"/>
+                                            <rect x="78" y="54" width="6" height="26" rx="3" fill="#B45309" transform="rotate(18 78 54)"/>
+                                            <ellipse cx="83" cy="52" rx="6" ry="9" fill="#D97706" transform="rotate(18 83 52)"/>
+                                        </svg>
+                                    </div>
+                                    <div class="bg-[#EDE4D3]/95 border border-amber-900/15 px-4 py-2.5 rounded-xl shadow-sm">
+                                        <p id="gv-video-caption" class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug">
+                                            «A todos nos pasa. Entras a la cocina y, de pronto… olvidas a qué ibas.»
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-geria-navy text-white rounded-2xl p-2.5 flex items-center gap-2.5 shadow">
+                                    <button type="button" onclick="togglePromoVideoStage()" id="gv-video-play-btn"
+                                            class="w-9 h-9 rounded-xl bg-geria-green hover:bg-emerald-500 text-white flex items-center justify-center shrink-0 transition">
+                                        <i data-lucide="play" class="w-4 h-4"></i>
+                                    </button>
+                                    <div class="flex-1">
+                                        <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                                            <div id="gv-video-progress" class="h-full bg-emerald-400 w-0 transition-all duration-300"></div>
+                                        </div>
+                                        <p class="text-[10px] text-blue-100 mt-1">Toca Play para reproducir el video con voz</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-blue-100 text-center">«La memoria merece seguir activa» — GERIAVITAL</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-geria-greenLight/70 border border-geria-green/25 p-5 space-y-2">
+                        <h3 class="font-extrabold text-geria-greenDark text-sm flex items-center gap-2">
+                            <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                            <span>Cuidado Integral y Aviso Ético</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Envejecer no es dejar de aprender, es tener más vivencias para compartir. Esta plataforma acompaña tu bienestar diario en Español, Quechua y Aymara, sin sustituir una valoración médica.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Contacto Oficial y Comunidad WhatsApp -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Apartado Llamativo: Comunidad Oficial y Contacto Directo por WhatsApp -->
+                    <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#0F5132] via-[#157347] to-[#198754] text-white shadow-xl border-2 border-emerald-300/40 space-y-5 relative overflow-hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 text-emerald-100 text-xs font-extrabold uppercase tracking-wider">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Gran Familia GERIAVITAL</span>
+                            </span>
+                            <span class="text-xs font-bold text-emerald-100">Atención Cercana y Gratuita</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                                ¡Sé parte de nuestra gran familia en WhatsApp!
+                            </h3>
+                            <p class="text-xs sm:text-sm text-emerald-50/95 leading-relaxed">
+                                ¿Tienes alguna duda sobre los ejercicios, el certificado o quieres compartir experiencias con otras familias y adultos mayores? Únete gratis a nuestra comunidad oficial o conversa con nuestro asistente virtual de apoyo.
+                            </p>
+                        </div>
+
+                        <div class="pt-1">
+                            <!-- Botón Principal: Comunidad Oficial WhatsApp (Intacto) -->
+                            <a href="https://chat.whatsapp.com/FAhDaIAp5uk2Tu5tWrjjSi" target="_blank" rel="noopener noreferrer"
+                               class="w-full px-6 py-4 rounded-2xl bg-white hover:bg-emerald-50 text-[#0F5132] font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 fill-current text-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.323.987.835.835l3.032-.892A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                                </svg>
+                                <span>Unirme a la Comunidad</span>
+                            </a>
+                        </div>
+
+                        <div class="pt-2 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100">
+                            <span>También puedes escribirnos a: <strong class="text-white">geriavital40@gmail.com</strong></span>
+                            <button type="button" onclick="copyCommunityLink()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold inline-flex items-center gap-1.5 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copiar enlace del grupo</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA OFICIAL -->
+    <footer class="bg-geria-navyDark text-blue-100 py-8 px-4 text-xs sm:text-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="font-extrabold text-white text-base">GERIAVITAL • Desde 2026</p>
+                <p class="text-blue-200/80">Estimulación cognitiva y acompañamiento en Español, Quechua y Aymara.</p>
+            </div>
+            <div class="text-right">
+                <p class="font-bold text-white">Contacto Oficial: geriavital40@gmail.com</p>
+                <p class="text-blue-200/70">Plataforma educativa de bienestar. No sustituye valoración clínica.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE REGISTRO PRIVADO -->
+    <div id="registration-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-geria-navy">Registro Privado GERIAVITAL</h3>
+                <button type="button" onclick="closeModal('registration-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Ingresa el nombre del adulto mayor (quien aparecerá en el Certificado Dorado) y el correo donde se enviará automáticamente el progreso y certificado en PDF al finalizar.
+            </p>
+            <form onsubmit="savePatientRegistration(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Nombre completo del adulto mayor</label>
+                    <input type="text" id="reg-senior-name" required placeholder="Ej. Juana Mamani Quispe" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Correo electrónico (para recibir progreso y PDF)</label>
+                    <input type="email" id="reg-guardian-email" required placeholder="ejemplo@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-geria-green hover:bg-geria-greenDark text-white font-extrabold text-sm shadow transition">
+                    Guardar Registro y Comenzar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE ESFUERZO PRIVADO -->
+    <div id="effort-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-geria-navy">Mi Esfuerzo Privado</h3>
+                <button type="button" onclick="closeModal('effort-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+            </div>
+            <div id="private-effort-body" class="space-y-3 text-sm text-slate-700"></div>
+        </div>
+    </div>
+
+    <!-- MODAL INTERACTIVO DE LOS 4 MÓDULOS -->
+    <div id="module-game-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-mod-badge" class="px-3 py-1 rounded-full bg-geria-greenLight text-geria-greenDark text-xs font-extrabold">Módulo 1</span>
+                    <h3 id="modal-mod-title" class="text-lg sm:text-xl font-extrabold text-geria-navy">Memoria y aprendizaje</h3>
+                </div>
+                <button type="button" onclick="closeModal('module-game-modal')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cerrar</button>
+            </div>
+            <div id="module-game-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- MODAL FICHA IMPRIMIBLE SEGÚN IDIOMA -->
+    <div id="sheet-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 space-y-4 my-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <h3 id="sheet-modal-title" class="text-lg font-extrabold text-geria-navy">Ficha Informativa GERIAVITAL</h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="downloadLanguageSheetFile()" class="px-4 py-2 rounded-xl bg-geria-green hover:bg-geria-greenDark text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar Ficha</span>
+                    </button>
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-geria-navy hover:bg-geria-navyDark text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Imprimir / PDF</span>
+                    </button>
+                    <button type="button" onclick="closeModal('sheet-modal')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">✕</button>
+                </div>
+            </div>
+            <div id="printable-sheet-preview" class="max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 p-4 bg-geria-cream"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CERTIFICADO DORADO PERSONALIZADO -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border border-amber-300 space-y-4 my-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Certificado Oficial Desbloqueado • Listo para guardar y enviar</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-download-cert-pdf" onclick="downloadCertificatePDF()" class="px-4 py-2.5 rounded-xl bg-geria-gold hover:bg-amber-600 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar PDF Real</span>
+                    </button>
+                    <button type="button" onclick="printCertificateDirectly()" class="px-4 py-2.5 rounded-xl bg-geria-navy hover:bg-geria-navyDark text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Imprimir</span>
+                    </button>
+                    <button type="button" onclick="sendCertificateEmailSummary()" class="px-4 py-2.5 rounded-xl bg-geria-green hover:bg-geria-greenDark text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>Enviar al Correo Enlazado</span>
+                    </button>
+                    <button type="button" onclick="closeModal('certificate-modal')" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">✕</button>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>Nota:</strong> Las páginas web sin servidor externo no envían correos silenciosos por sí solas; toca <strong>«Descargar PDF Real»</strong> para guardar tu diploma y <strong>«Enviar al Correo Enlazado»</strong> para mandarlo a <strong id="cert-linked-email-display">tu correo</strong>.</span>
+            </div>
+
+            <!-- Diploma Oficial GERIAVITAL -->
+            <div id="printable-cert-area" class="relative bg-[#FCFBF7] border-8 border-geria-navy p-6 sm:p-10 rounded-xl shadow-inner text-center space-y-4">
+                <div class="border-2 border-geria-gold p-5 sm:p-8 space-y-4">
+                    <div class="flex flex-col items-center">
+                        <span class="text-xl font-extrabold tracking-widest text-geria-navy">GERIAVITAL</span>
+                        <span class="text-[10px] font-bold tracking-[0.25em] text-geria-green uppercase">Desde 2026</span>
+                    </div>
+
+                    <div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-wide text-geria-navy">CERTIFICADO</h2>
+                        <p class="text-sm sm:text-base font-extrabold tracking-[0.35em] text-geria-gold mt-1">DE GANADOR/A</p>
+                    </div>
+
+                    <p class="italic font-serif text-base sm:text-lg text-slate-700">GeriaVital certifica que</p>
+
+                    <div class="max-w-xl mx-auto border-b-2 border-geria-gold pb-2">
+                        <p id="cert-recipient-name" class="font-serif text-2xl sm:text-4xl font-extrabold text-geria-navy">Adulto Mayor</p>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto leading-relaxed">
+                        ha resultado <strong>GANADOR/A</strong> en la actividad de<br>
+                        <span class="text-base sm:text-lg font-extrabold text-geria-navy tracking-wide">ESTIMULACIÓN COGNITIVA EN ADULTOS MAYORES</span><br>
+                        en reconocimiento a su destacado desempeño, participación y compromiso con el bienestar y la salud cognitiva.
+                    </p>
+
+                    <p class="italic text-xs sm:text-sm font-semibold text-geria-greenDark">
+                        Kuska Ñawpaqman · Sulpayki, allin kawsayta apaykachisqaykimanta
+                    </p>
+
+                    <div class="pt-4 grid grid-cols-3 items-end gap-4 text-xs">
+                        <div class="border-t border-geria-navy pt-2">
+                            <p class="font-serif italic text-base text-geria-navy">Dirección GeriaVital</p>
+                            <p class="text-[11px] text-slate-500">Firma y sello oficial</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="w-16 h-16 rounded-full bg-geria-gold text-white flex flex-col items-center justify-center shadow border-4 border-amber-200">
+                                <i data-lucide="trophy" class="w-6 h-6"></i>
+                                <span class="text-[8px] font-extrabold tracking-wider mt-0.5">GANADOR/A</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-geria-navy pt-2">
+                            <p id="cert-issue-date" class="font-extrabold text-sm text-geria-navy">29 / 11 / 2026</p>
+                            <p class="text-[11px] text-slate-500">Fecha de emisión</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN INTERNA -->
+    <div id="gv-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-geria-navy text-white px-5 py-3.5 rounded-2xl shadow-xl border border-emerald-400/40 text-xs sm:text-sm font-bold"></div>
+
+    <script>
+        function safeCreateIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('gv-toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 4500);
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+        window.closeModal = closeModal;
+
+        // 1. TAMAÑO DE LETRA
+        function setFontSize(size) {
+            const html = document.documentElement;
+            html.classList.remove('font-normal', 'font-large', 'font-xlarge');
+            html.classList.add('font-' + size);
+            ['normal', 'large', 'xlarge'].forEach(s => {
+                const btn = document.getElementById('btn-font-' + s);
+                if (btn) {
+                    btn.className = s === size
+                        ? 'px-2.5 py-1 rounded-lg bg-geria-green font-bold text-white transition'
+                        : 'px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-white transition';
+                }
+            });
+        }
+        window.setFontSize = setFontSize;
+
+        // 2. TRADUCCIONES MULTILINGÜES (ESPAÑOL, QUECHUA, AYMARA)
+        let currentLang = 'es';
+        let currentTab = 'que-es';
+
+        const translations = {
+            es: {
+                navGuide: 'Guía Visual',
+                navCare: 'Acompañamiento',
+                navModules: '4 Módulos',
+                heroBadge: 'Consultorio Virtual de Estimulación Cognitiva',
+                heroTitle: 'Mantente activo: un espacio pensado para acompañarte y cuidar tu mente cada día',
+                heroDesc: 'Ejercicios sencillos, guías visuales en Español, Quechua y Aymara, audios relajantes y juegos a tu propio ritmo para fortalecer tu memoria, atención y bienestar diario desde casa.',
+                heroBtnGuide: 'Ver Guía Visual Primero',
+                heroBtnModules: 'Ir a los 4 Módulos',
+                guideTag: 'Información Clara y Confiable',
+                guideTitle: 'Guía Visual de Estimulación Cognitiva',
+                btnPrintSheet: 'Ficha para Imprimir (Español)',
+                tabWhat: '¿Qué es?',
+                tabImportance: '¿Por qué es importante?',
+                tabBenefits: 'Beneficios',
+                tabRecs: 'Recomendaciones y Cuidado',
+                tabAlerts: 'Señales de Alerta',
+                careBadge: 'Acompañamiento Seguro y Gratuito',
+                careTitle: 'Acompañamiento Integral para el Adulto Mayor',
+                careDesc: 'GERIAVITAL es una iniciativa educativa y de bienestar creada para apoyar la autonomía y la mente activa. No pide dinero ni reemplaza al médico: cada ejercicio es gratuito, privado y pensado para hacerse con calma o junto a un familiar.',
+                btnStartReg: 'Comenzar mis Actividades (Registro)',
+                btnMyEffort: 'Mi Esfuerzo Privado',
+                modulesTitle: 'Módulos de Estimulación Cognitiva'
+            },
+            qu: {
+                navGuide: 'Yachay Qhawana',
+                navCare: 'Kuska Yanapay',
+                navModules: '4 Pukllaykuna',
+                heroBadge: 'Yuyayniinchis Kallpachanapaq Wasi',
+                heroTitle: 'Kawsayniykipi kallpachakuy: sapa p’unchay yuyayniykita waqaychanapaq yanapay',
+                heroDesc: 'Sumaj pukllaykuna, Español, Quechua, Aymara simikunapi yachay willakuykuna wasiykimanta yuyayniykita kallpachanapaq.',
+                heroBtnGuide: 'Ñawpaqta Yachay Qhawanata Qhaway',
+                heroBtnModules: '4 Pukllaykunaman Riy',
+                guideTag: 'Sut’i Willakuy',
+                guideTitle: 'Yuyay Kallpachanapaq Yachay Willakuy',
+                btnPrintSheet: 'Imprimina Raphi (Quechua)',
+                tabWhat: '¿Imataqmi?',
+                tabImportance: '¿Imatam kayqa importanq?',
+                tabBenefits: 'Allin Kawsaykuna',
+                tabRecs: 'Ruwaykunata mayt’anchachisqa',
+                tabAlerts: 'Peligro ninaykuna',
+                careBadge: 'Qasi Yanapay',
+                careTitle: 'Allin Kawsaywan Kuskachay',
+                careDesc: 'GERIAVITAL nisqaqa mana qullqillapaq yachay yanapaymi, aylluykiwan kuska yuyayniykita kallpachanapaq.',
+                btnStartReg: 'Qallariy (Sutiykita Qillqay)',
+                btnMyEffort: 'Sapallaypa Ruwasqay',
+                modulesTitle: 'Yuyay Kallpachana 4 Rakikuna'
+            },
+            ay: {
+                navGuide: 'Uñt’ayawi',
+                navCare: 'Taqpacha Uñjasiñawi',
+                navModules: '4 Anatt’awinaka',
+                heroBadge: 'Amuyu Ch’amanchawi Uta',
+                heroTitle: 'Amuyuma uñjasiñani, kusisita jakañani: sapa urux amuyuma ch’amanchañataki',
+                heroDesc: 'Suma lurawinaka, Español, Quechua, Aymara arunakana uñt’ayawinaka utamatpacha amuyuma ch’amanchañataki.',
+                heroBtnGuide: 'Nayraqata Uñt’ayawi Uñjam',
+                heroBtnModules: '4 Anatt’awinakaru Saram',
+                guideTag: 'Qhana Yatiyawi',
+                guideTitle: 'Amuyu Ch’amanchawi Uñt’ayawi',
+                btnPrintSheet: 'Imprimina Laphi (Aymara)',
+                tabWhat: '¿Kunas Amuyu Ch’amanchawixa?',
+                tabImportance: 'Amtanakampi ukat Askichawinaka',
+                tabBenefits: 'Wali Jakawi',
+                tabRecs: 'Surt’awinaka ukat Uñjasiñawi',
+                tabAlerts: 'Unch’ukiskir Chimpunaka',
+                careBadge: 'Inaki Yanapt’awi',
+                careTitle: 'Taqpacha Uñjasiñawi Achachilanakataki',
+                careDesc: 'GERIAVITAL ukaxa inaki yanapt’awiwa, familiamampi chika amuyuma ch’amanchañataki.',
+                btnStartReg: 'Qalltaña (Suti Qillqaña)',
+                btnMyEffort: 'Sapaki Lurawinakaja',
+                modulesTitle: 'Amuyu Ch’amanchawi 4 T’aqanaka'
+            }
+        };
+
+        const pamphletData = {
+            es: {
+                'que-es': {
+                    title: '¿Qué es la Estimulación Cognitiva?',
+                    body: 'Son actividades y ejercicios prácticos diseñados para mantener, fortalecer y activar funciones mentales esenciales como la memoria, la atención, el lenguaje, la orientación y el razonamiento en la vida diaria.',
+                    bullets: ['Memoria y recuerdos cotidianos', 'Atención y concentración tranquila', 'Lenguaje, refranes y conversación', 'Orientación en el hogar y el barrio']
+                },
+                'importancia': {
+                    title: '¿Por qué es importante mantener la mente activa?',
+                    body: 'Favorece la participación activa, el bienestar emocional y el mantenimiento de las habilidades necesarias para desenvolverse con autonomía y seguridad en el hogar y la comunidad.',
+                    bullets: ['Ayuda a conservar la independencia diaria', 'Fortalece la confianza y el estado de ánimo', 'Fomenta la comunicación con hijos, nietos y vecinos']
+                },
+                'beneficios': {
+                    title: 'Beneficios en la Vida Diaria',
+                    body: 'Practicar de manera constante y sin presiones aporta bienestar integral:',
+                    bullets: ['Favorece la memoria y la concentración', 'Mantiene la autonomía en tareas cotidianas', 'Mejora el bienestar emocional y reduce el aislamiento', 'Contribuye a una vida activa, alegre y saludable']
+                },
+                'recomendaciones': {
+                    title: 'Recomendaciones y Cuidado Integral',
+                    body: 'Para un cerebro saludable, los ejercicios mentales se complementan con hábitos diarios sencillos:',
+                    bullets: ['Adaptar las actividades al ritmo de cada persona, sin presión', 'Alimentación equilibrada y buena hidratación', 'Actividad física adaptada y buen descanso', 'Vínculos sociales y controles periódicos de salud']
+                },
+                'alertas': {
+                    title: 'Señales de Alerta (Cuándo consultar)',
+                    body: 'La estimulación cognitiva complementa el cuidado integral; no sustituye la valoración profesional. Consulta a un profesional de salud si notas:',
+                    bullets: ['Pérdida de memoria progresiva que afecta la vida diaria', 'Desorientación en lugares muy conocidos', 'Dificultad nueva para realizar tareas habituales', 'Cambios marcados en el lenguaje o comportamiento']
+                }
+            },
+            qu: {
+                'que-es': {
+                    title: '¿Imataqmi Yuyay Kallpachay?',
+                    body: 'Kuska yachaykunata yachachispa ñawpaqman kumarosqanchis: memoria, atipaynin, rimaynin, katyay, pusaqnin, allin yachay ruraykunata.',
+                    bullets: ['Yuyay (Memoria)', 'Atipay (Atención)', 'Rimay (Lenguaje)', 'Katyay (Orientación)']
+                },
+                'importancia': {
+                    title: '¿Imatam kayqa importanq?',
+                    body: 'Mayt’anchawanchis, allin kawsayta apaykachis, yachaykunataq waqaychasqa rimayninta qusqaychis.',
+                    bullets: ['Sapa p’unchay sapallanchis purinapaq', 'Ayllunchiswan kuska rimanapaq', 'Allin kawsayta apaykachinapaq']
+                },
+                'beneficios': {
+                    title: 'Allin Kawsaykuna',
+                    body: 'Yuyayniinchista kallpachaspaqa kaykunata tarinchis:',
+                    bullets: ['Yuyayniinchis mana chinkananchispaq', 'Kusisqa kawsanapaq', 'Wasiykipi allin purinapaq']
+                },
+                'recomendaciones': {
+                    title: 'Ruwaykunata mayt’anchachisqa y Allin kawsaywan kuskachay',
+                    body: 'Tukuy ruwasqaykita respetay, ama utqhayllachu ruway:',
+                    bullets: ['K’ayuykunata ruwaspa (Actividad física)', 'Allin chakrata mikuy (Alimentación)', 'Suwincha (Buen descanso)', 'Yachay wasinman tupay (Controles de salud)']
+                },
+                'alertas': {
+                    title: 'Peligro ninaykuna',
+                    body: 'Kay yachay willakuyqa manam hampiqpa rantinpiñachu. Hampiqman riy sichus rikunki:',
+                    bullets: ['Kuska kachkanqa memoria allinchuata', 'Yachaykunata ruwasqana ñawpaqman llakisqaayta', 'Qhipa ayllusqa ruwakunapaq sasachakuy']
+                }
+            },
+            ay: {
+                'que-es': {
+                    title: '¿Kunas Amuyunaka Ch’amanchawixa?',
+                    body: 'Amuyunaka ch’amanchawixa walja lurawinakawa ukat amtamp jiltayrar o recuperar las funciones mentales como la memoria, la atención, el lenguaje y el razichañataki.',
+                    bullets: ['Amuyawi (Memoria)', 'Uñt’awi (Atención)', 'Aruwayawi (Lenguaje)', 'T’uyufiani (Orientación)']
+                },
+                'importancia': {
+                    title: 'Amtanakampi ukat Askichawinaka',
+                    body: 'Achachilanakan amuyunaka ch’amanchawi ukhamaraki jilxatayañataki, sapa urux sarnaqawin k’umar jakawi jilxatayi.',
+                    bullets: ['Amuyumpi ukat uñt’awimpi ch’amanchi', 'Amuyux p’akillawinakat jark’aqa', 'Walja jaqinakamp parlt’asiñatak ch’amanchi']
+                },
+                'beneficios': {
+                    title: 'Wali Jakawi',
+                    body: 'Wali k’amiri ukat askichaw jakañataki yanapt’i:',
+                    bullets: ['Sapa urux k’umar jakawi', 'Familiampi kusisita jakaña', 'Utamana sum sarnaqaña']
+                },
+                'recomendaciones': {
+                    title: 'Surt’awinaka ukat Taqpacha Uñjasiñawi',
+                    body: 'Anatäwinakax jumanakar ukham askichañapawa, juk’at juk’at luraña:',
+                    bullets: ['Aski manq’awi saludable', 'Actividad física', 'Aski descanño', 'Jaqinakamp sociales']
+                },
+                'alertas': {
+                    title: 'Unch’ukiskir Chimpunaka',
+                    body: 'Doctorar uñjayam sichus amuyta:',
+                    bullets: ['Sapa kutix amuyunakarmat p’akillawinaka', 'Jan jisk’achasn utachas uñt’awit p’arxtawi', 'Lurawinak sapa urux ch’ama lurañataki']
+                }
+            }
+        };
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            ['es', 'qu', 'ay'].forEach(l => {
+                const btn = document.getElementById('lang-' + l);
+                if (btn) {
+                    btn.className = l === lang
+                        ? 'px-2.5 py-1 rounded-lg bg-white text-geria-navy font-extrabold transition'
+                        : 'px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition';
+                }
+            });
+            const dict = translations[lang] || translations.es;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            selectPamphletTab(currentTab);
+        }
+        window.changeLanguage = changeLanguage;
+
+        function selectPamphletTab(tabKey) {
+            currentTab = tabKey;
+            document.querySelectorAll('.pamphlet-tab').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-700', 'bg-white');
+            });
+            const activeBtn = document.getElementById('tab-' + tabKey);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('text-slate-700', 'bg-white');
+            }
+            const langPack = pamphletData[currentLang] || pamphletData.es;
+            const info = langPack[tabKey] || langPack['que-es'];
+            const card = document.getElementById('pamphlet-content-card');
+            if (!card) return;
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full bg-geria-greenLight text-geria-greenDark text-xs font-extrabold uppercase">GERIAVITAL • ${currentLang.toUpperCase()}</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-geria-navy">${info.title}</h3>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${info.body}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    ${info.bullets.map(b => `
+                        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-geria-cream border border-slate-200/80 text-xs sm:text-sm font-bold text-slate-800">
+                            <span class="w-6 h-6 rounded-full bg-geria-green text-white flex items-center justify-center shrink-0 text-xs">✓</span>
+                            <span>${b}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        window.selectPamphletTab = selectPamphletTab;
+
+        // 3. FICHA IMPRIMIBLE SEGÚN IDIOMA
+        function buildSheetHtml() {
+            const pack = pamphletData[currentLang] || pamphletData.es;
+            const langLabel = currentLang === 'qu' ? 'QUECHUA' : (currentLang === 'ay' ? 'AYMARA' : 'ESPAÑOL');
+            return `
+                <div class="bg-white p-6 rounded-2xl border-2 border-geria-navy space-y-4 text-slate-800">
+                    <div class="flex items-center justify-between border-b-2 border-geria-green pb-3">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-geria-navy">GERIAVITAL • FICHA INFORMATIVA (${langLabel})</h2>
+                            <p class="text-xs font-bold text-geria-green">Mantener la mente activa también es cuidar la salud</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-500">Desde 2026</span>
+                    </div>
+                    ${Object.values(pack).map(sec => `
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <h3 class="font-extrabold text-geria-navy text-base">${sec.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-700">${sec.body}</p>
+                            <ul class="list-disc pl-5 text-xs font-semibold text-slate-700">
+                                ${sec.bullets.map(x => `<li>${x}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function openPrintableSheetModal() {
+            const box = document.getElementById('printable-sheet-preview');
+            if (box) box.innerHTML = buildSheetHtml();
+            document.getElementById('sheet-modal').classList.remove('hidden');
+            safeCreateIcons();
+        }
+        window.openPrintableSheetModal = openPrintableSheetModal;
+
+        function downloadLanguageSheetFile() {
+            const content = `<!DOCTYPE html><html lang="${currentLang}"><head><meta charset="UTF-8"><title>Ficha GERIAVITAL (${currentLang.toUpperCase()})</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-6 bg-slate-100">${buildSheetHtml()}</body></html>`;
+            const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ficha_GERIAVITAL_${currentLang.toUpperCase()}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Ficha descargada en idioma ' + currentLang.toUpperCase());
+        }
+        window.downloadLanguageSheetFile = downloadLanguageSheetFile;
+
+        // 4. SESIÓN PRIVADA, 4 MÓDULOS Y CERTIFICADO DORADO
+        let sessionState = {
+            registered: false,
+            seniorName: '',
+            email: '',
+            completedModules: [false, false, false, false],
+            startTime: Date.now()
+        };
+
+        function loadPrivateSession() {
+            try {
+                const raw = localStorage.getItem('geriavital_session_v4');
+                if (raw) sessionState = Object.assign(sessionState, JSON.parse(raw));
+            } catch (e) {}
+            updateSessionUI();
+        }
+
+        function savePrivateSession() {
+            try {
+                localStorage.setItem('geriavital_session_v4', JSON.stringify(sessionState));
+            } catch (e) {}
+            updateSessionUI();
+        }
+
+        function updateSessionUI() {
+            const nameDisp = document.getElementById('session-name-display');
+            if (nameDisp) {
+                nameDisp.textContent = sessionState.registered ? sessionState.seniorName : 'Invitado (Sin registrar)';
+            }
+            renderModulesGrid();
+            updateCertificateCard();
+        }
+
+        function openRegistrationModal() {
+            document.getElementById('reg-senior-name').value = sessionState.seniorName || '';
+            document.getElementById('reg-guardian-email').value = sessionState.email || '';
+            document.getElementById('registration-modal').classList.remove('hidden');
+        }
+        window.openRegistrationModal = openRegistrationModal;
+
+        function savePatientRegistration(e) {
+            e.preventDefault();
+            sessionState.seniorName = document.getElementById('reg-senior-name').value.trim();
+            sessionState.email = document.getElementById('reg-guardian-email').value.trim();
+            sessionState.registered = true;
+            savePrivateSession();
+            closeModal('registration-modal');
+            showToast(`¡Bienvenido/a ${sessionState.seniorName}! Ya puedes iniciar el Módulo 1.`);
+        }
+        window.savePatientRegistration = savePatientRegistration;
+
+        function openPrivateEffortModal() {
+            const doneCount = sessionState.completedModules.filter(Boolean).length;
+            const mins = Math.max(1, Math.round((Date.now() - sessionState.startTime) / 60000));
+            const body = document.getElementById('private-effort-body');
+            body.innerHTML = `
+                <div class="p-4 rounded-2xl bg-geria-cream border border-slate-200 space-y-2">
+                    <p><strong>Participante:</strong> ${sessionState.registered ? sessionState.seniorName : 'Aún sin registrar'}</p>
+                    <p><strong>Correo de envío final:</strong> ${sessionState.registered ? sessionState.email : '—'}</p>
+                    <p><strong>Módulos completados con OK:</strong> ${doneCount} de 4</p>
+                    <p><strong>Tiempo de dedicación:</strong> ${mins} min</p>
+                </div>
+                <p class="text-xs text-slate-500">Al completar los 4 módulos, el progreso y Certificado Dorado en PDF se envían automáticamente desde <strong>geriavital40@gmail.com</strong>.</p>
+            `;
+            document.getElementById('effort-modal').classList.remove('hidden');
+        }
+        window.openPrivateEffortModal = openPrivateEffortModal;
+
+        const modulesCatalog = [
+            { idx: 0, num: 1, title: 'Memoria y aprendizaje', desc: 'Cuatro ejercicios prácticos a tu ritmo: Memorama, Lista de compras, Bandeja y Mis recuerdos.' },
+            { idx: 1, num: 2, title: 'Concentración y atención', desc: 'Tres tareas cortas de búsqueda visual, selección de figuras y seguimiento de instrucciones claras.' },
+            { idx: 2, num: 3, title: 'Razonamiento y lenguaje', desc: 'Cuatro juegos cortos: secuencias lógicas, asociación de palabras, refranes y vida diaria.' },
+            { idx: 3, num: 4, title: 'Orientación del hogar y entorno social', desc: 'Refuerzo para recordar dónde vives, lugares cercanos a tu casa y compartir en familia.' }
+        ];
+
+        function renderModulesGrid() {
+            const grid = document.getElementById('modules-grid');
+            if (!grid) return;
+            grid.innerHTML = modulesCatalog.map(m => {
+                const isDone = sessionState.completedModules[m.idx];
+                const isUnlocked = m.idx === 0 || sessionState.completedModules[m.idx - 1];
+                let cardCls = 'bg-white border-slate-200';
+                let badge = `<span class="px-3 py-1 rounded-full bg-blue-50 text-geria-navy text-xs font-extrabold">Módulo ${m.num} • Disponible</span>`;
+                let btnHtml = `<button type="button" onclick="openModuleGame(${m.idx})" class="w-full py-3 rounded-2xl bg-geria-navy hover:bg-geria-navyDark text-white font-extrabold text-sm transition">Comenzar Módulo ${m.num}</button>`;
+
+                if (isDone) {
+                    cardCls = 'bg-geria-greenLight/60 border-geria-green';
+                    badge = `<span class="px-3 py-1 rounded-full bg-geria-green text-white text-xs font-extrabold">Módulo ${m.num} • OK COMPLETADO ✓</span>`;
+                    btnHtml = `<button type="button" onclick="openModuleGame(${m.idx})" class="w-full py-3 rounded-2xl bg-geria-green hover:bg-geria-greenDark text-white font-extrabold text-sm transition">Volver a Practicar (OK)</button>`;
+                } else if (!isUnlocked) {
+                    cardCls = 'bg-slate-100 border-slate-200 opacity-75';
+                    badge = `<span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-extrabold">Módulo ${m.num} • Bloqueado</span>`;
+                    btnHtml = `<button type="button" disabled class="w-full py-3 rounded-2xl bg-slate-300 text-slate-500 font-extrabold text-sm cursor-not-allowed">Completa el Módulo ${m.num - 1} primero</button>`;
+                }
+
+                return `
+                    <div class="rounded-3xl p-6 border-2 ${cardCls} shadow-sm flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">${badge}</div>
+                            <h3 class="text-xl font-extrabold text-geria-navy">${m.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${m.desc}</p>
+                        </div>
+                        ${btnHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCertificateCard() {
+            const allDone = sessionState.completedModules.every(Boolean);
+            const card = document.getElementById('certificate-unlock-card');
+            const iconBox = document.getElementById('cert-icon-box');
+            const badge = document.getElementById('cert-status-badge');
+            const title = document.getElementById('cert-card-title');
+            const desc = document.getElementById('cert-card-desc');
+            const btn = document.getElementById('btn-open-certificate');
+            if (!card || !btn) return;
+
+            if (allDone) {
+                card.className = 'rounded-3xl p-6 sm:p-8 border-2 border-geria-gold bg-gradient-to-r from-geria-goldLight via-amber-50 to-yellow-100 text-slate-800 shadow-lg transition-all duration-500';
+                iconBox.className = 'w-14 h-14 rounded-2xl bg-geria-gold text-white flex items-center justify-center shrink-0 shadow';
+                badge.className = 'inline-block px-3 py-0.5 rounded-full bg-geria-gold text-white text-xs font-extrabold uppercase tracking-wider';
+                badge.textContent = '¡Desbloqueado en Dorado! • Programa Completado';
+                title.className = 'text-xl sm:text-2xl font-extrabold text-geria-navy mt-1';
+                desc.textContent = `¡Felicidades ${sessionState.seniorName || 'Ganador/a'}! Tu progreso y Certificado en PDF se enviaron a ${sessionState.email || 'tu correo registrado'} desde geriavital40@gmail.com.`;
+                btn.disabled = false;
+                btn.className = 'px-6 py-3.5 rounded-2xl bg-geria-gold hover:bg-amber-600 text-white font-extrabold text-sm shadow-md inline-flex items-center gap-2 transition cursor-pointer';
+                btn.innerHTML = '<i data-lucide="award" class="w-4 h-4"></i><span>Abrir Certificado Dorado</span>';
+                safeCreateIcons();
+            }
+        }
+
+        function openCertificateModal() {
+            const nameEl = document.getElementById('cert-recipient-name');
+            const dateEl = document.getElementById('cert-issue-date');
+            const emailDisp = document.getElementById('cert-linked-email-display');
+            if (nameEl) nameEl.textContent = sessionState.seniorName || 'Adulto Mayor Participante';
+            if (emailDisp) emailDisp.textContent = sessionState.email || 'tu correo registrado';
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            if (dateEl) dateEl.textContent = `${dd} / ${mm} / ${yyyy}`;
+            document.getElementById('certificate-modal').classList.remove('hidden');
+            safeCreateIcons();
+        }
+        window.openCertificateModal = openCertificateModal;
+
+        async function downloadCertificatePDF() {
+            const certEl = document.getElementById('printable-cert-area');
+            const btn = document.getElementById('btn-download-cert-pdf');
+            if (!certEl) return;
+
+            const safeName = (sessionState.seniorName || 'Adulto_Mayor').replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s]/g, '').trim().replace(/\s+/g, '_');
+            const fileName = `Certificado_GERIAVITAL_${safeName}.pdf`;
+
+            try {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<span>Generando PDF...</span>';
+                }
+                if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) {
+                    const canvas = await window.html2canvas(certEl, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#FCFBF7'
+                    });
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: 'landscape',
+                        unit: 'mm',
+                        format: 'a4'
+                    });
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = pdf.internal.pageSize.getHeight();
+                    const ratio = Math.min((pdfWidth - 16) / canvas.width, (pdfHeight - 16) / canvas.height);
+                    const imgW = canvas.width * ratio;
+                    const imgH = canvas.height * ratio;
+                    const posX = (pdfWidth - imgW) / 2;
+                    const posY = (pdfHeight - imgH) / 2;
+
+                    pdf.addImage(imgData, 'PNG', posX, posY, imgW, imgH);
+                    pdf.save(fileName);
+                    showToast(`¡Listo! Se descargó "${fileName}" en tu dispositivo.`);
+                } else {
+                    printCertificateDirectly();
+                }
+            } catch (err) {
+                showToast('Abriendo vista de impresión para guardar como PDF...');
+                printCertificateDirectly();
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Descargar PDF Real</span>';
+                    safeCreateIcons();
+                }
+            }
+        }
+        window.downloadCertificatePDF = downloadCertificatePDF;
+
+        function printCertificateDirectly() {
+            const certEl = document.getElementById('printable-cert-area');
+            if (!certEl) return;
+            const win = window.open('', '_blank', 'width=1000,height=750');
+            if (win) {
+                win.document.write(`
+                    <!DOCTYPE html>
+                    <html lang="es">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Certificado GERIAVITAL - ${sessionState.seniorName || 'Ganador/a'}</title>
+                        <script src="https://cdn.tailwindcss.com"><\/script>
+                        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+                        <style>
+                            body { font-family: 'Inter', sans-serif; background: #fff; margin: 0; padding: 20px; }
+                            .font-serif { font-family: 'Playfair Display', serif; }
+                            @media print { @page { size: landscape; margin: 10mm; } }
+                        </style>
+                    </head>
+                    <body>
+                        ${certEl.outerHTML}
+                        <script>
+                            setTimeout(function() { window.print(); }, 600);
+                        <\/script>
+                    </body>
+                    </html>
+                `);
+                win.document.close();
+            } else {
+                window.print();
+            }
+        }
+        window.printCertificateDirectly = printCertificateDirectly;
+
+        function sendCertificateEmailSummary() {
+            const toEmail = sessionState.email || '';
+            const senior = sessionState.seniorName || 'Adulto Mayor Participante';
+            const dateText = document.getElementById('cert-issue-date')?.textContent || '';
+            const subject = encodeURIComponent(`Certificado Oficial GERIAVITAL - ${senior}`);
+            const body = encodeURIComponent(
+                `¡Felicidades ${senior}!\n\n` +
+                `Has completado exitosamente los 4 Módulos de Estimulación Cognitiva en GERIAVITAL:\n` +
+                `✓ Módulo 1: Memoria y aprendizaje (OK)\n` +
+                `✓ Módulo 2: Concentración y atención (OK)\n` +
+                `✓ Módulo 3: Razonamiento y lenguaje (OK)\n` +
+                `✓ Módulo 4: Orientación del hogar y entorno social (OK)\n\n` +
+                `Fecha de logro: ${dateText}\n` +
+                `Contacto oficial: geriavital40@gmail.com\n\n` +
+                `(Recuerda adjuntar el archivo PDF descargado desde GERIAVITAL para conservarlo en tu correo).`
+            );
+            window.location.href = `mailto:${encodeURIComponent(toEmail)}?cc=geriavital40@gmail.com&subject=${subject}&body=${body}`;
+            showToast(`Abriendo correo para enviar el reporte a ${toEmail || 'tu correo registrado'}...`);
+        }
+        window.sendCertificateEmailSummary = sendCertificateEmailSummary;
+
+        // JUEGOS INTERACTIVOS DE LOS 4 MÓDULOS
+        let subTasksDone = [];
+
+        function openModuleGame(modIdx) {
+            if (!sessionState.registered) {
+                openRegistrationModal();
+                return;
+            }
+            const mod = modulesCatalog[modIdx];
+            document.getElementById('modal-mod-badge').textContent = `Módulo ${mod.num}`;
+            document.getElementById('modal-mod-title').textContent = mod.title;
+            subTasksDone = modIdx === 1 ? [false, false, false] : [false, false, false, false];
+            renderModuleTasks(modIdx);
+            document.getElementById('module-game-modal').classList.remove('hidden');
+        }
+        window.openModuleGame = openModuleGame;
+
+        function renderModuleTasks(modIdx) {
+            const body = document.getElementById('module-game-body');
+            const tasksByMod = [
+                [
+                    { label: 'Ejercicio 1: Memorama Cotidiano', q: 'Encuentra la pareja de la Taza ☕:', opts: ['☕ Taza', '🔑 Llaves', '⏰ Reloj'], ans: 0 },
+                    { label: 'Ejercicio 2: Lista de Compras', q: 'Recordemos qué compramos para el desayuno (Pan y Leche):', opts: ['Pan y Leche', 'Martillo y Clavos', 'Pintura y Brocha'], ans: 0 },
+                    { label: 'Ejercicio 3: Juego de Bandeja', q: 'En la bandeja había: Taza, Llaves y Reloj. ¿Cuál falta si ves Taza y Reloj?', opts: ['Las Llaves 🔑', 'Un Zapato 👞', 'Una Pelota ⚽'], ans: 0 },
+                    { label: 'Ejercicio 4: Mis Recuerdos (Privado)', q: 'Evoca un recuerdo bonito de tu hogar o familia (no se guarda en ningún servidor):', isMemoryNote: true }
+                ],
+                [
+                    { label: 'Tarea 1: Búsqueda Visual', q: 'Selecciona la estrella dorada entre los símbolos:', opts: ['🌙 Luna', '⭐ Estrella', '☁️ Nube'], ans: 1 },
+                    { label: 'Tarea 2: Selección de Figuras', q: 'Elige el círculo verde de bienestar:', opts: ['🟢 Círculo Verde', '🔺 Triángulo Rojo', '🟦 Cuadrado Azul'], ans: 0 },
+                    { label: 'Tarea 3: Seguimiento de Instrucciones', q: 'Sigue la orden: toca primero la Taza y luego el Hogar:', opts: ['☕ → 🏠', '🚗 → ✈️', '🎸 → 🥁'], ans: 0 }
+                ],
+                [
+                    { label: 'Juego 1: Secuencias Lógicas', q: 'Completa el orden del día: Mañana → Mediodía → Tarde → ...', opts: ['Noche 🌙', 'Ayer', 'Semana'], ans: 0 },
+                    { label: 'Juego 2: Asociación de Palabras', q: '¿Qué pareja va junta en casa? Aguja con...', opts: ['Hilo 🧵', 'Sartén', 'Escoba'], ans: 0 },
+                    { label: 'Juego 3: Refranes Tradicionales', q: 'Completa el dicho: «A quien madruga, Dios le...»', opts: ['ayuda', 'duerme', 'olvida'], ans: 0 },
+                    { label: 'Juego 4: Vida Diaria', q: 'Si llevas 10 Bs y compras pan por 4 Bs, ¿cuánto cambio recibes?', opts: ['6 Bs', '2 Bs', '14 Bs'], ans: 0 }
+                ],
+                [
+                    { label: 'Juego 1: Mi Hogar y Dirección', q: '¿Por qué es importante recordar la calle o referencia cercana a nuestra casa?', opts: ['Para ubicarnos y volver con seguridad', 'No es importante', 'Solo para viajar lejos'], ans: 0 },
+                    { label: 'Juego 2: Lugares Cercanos a mi Casa', q: '¿A qué lugar cercano acudimos si necesitamos medicamentos o control de salud?', opts: ['Farmacia o Centro de Salud', 'Cancha de fútbol', 'Taller mecánico'], ans: 0 },
+                    { label: 'Juego 3: Orientación en el Hogar', q: '¿Dónde preparamos los alimentos de forma segura en casa?', opts: ['En la cocina', 'En el jardín', 'En el dormitorio'], ans: 0 },
+                    { label: 'Juego 4: Compartir con mi Familia', q: 'Compartir recuerdos y juegos con hijos o nietos ayuda a:', opts: ['Fortalecer el cariño y la mente', 'Cansarnos sin motivo', 'Estar solos'], ans: 0 }
+                ]
+            ];
+
+            const list = tasksByMod[modIdx];
+            const allCompleted = subTasksDone.every(Boolean);
+
+            body.innerHTML = `
+                <p class="text-xs sm:text-sm text-slate-600">
+                    ${modIdx === 1 ? 'Lee con calma cada instrucción. No hay tiempo límite. Si te equivocas, no pasa nada: puedes seguir intentando.' : 'Elige cada actividad a tu propio ritmo. Cada una se marca en verde cuando la logras.'}
+                </p>
+                <div class="space-y-3">
+                    ${list.map((t, i) => {
+                        const done = subTasksDone[i];
+                        if (t.isMemoryNote) {
+                            return `
+                                <div class="p-4 rounded-2xl border-2 ${done ? 'bg-geria-greenLight border-geria-green' : 'bg-geria-cream border-slate-200'} space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-extrabold text-sm text-geria-navy">${t.label}</span>
+                                        ${done ? '<span class="text-xs font-extrabold text-geria-greenDark">✓ Logrado</span>' : ''}
+                                    </div>
+                                    <p class="text-xs text-slate-600">${t.q}</p>
+                                    <input type="text" id="private-memory-input" placeholder="Escribe brevemente aquí (se borrará al terminar)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                                    <button type="button" onclick="markSubTask(${modIdx}, ${i})" class="px-4 py-2 rounded-xl bg-geria-green text-white text-xs font-extrabold">Completar Recuerdo</button>
+                                </div>
+                            `;
+                        }
+                        return `
+                            <div class="p-4 rounded-2xl border-2 ${done ? 'bg-geria-greenLight border-geria-green' : 'bg-geria-cream border-slate-200'} space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-sm text-geria-navy">${t.label}</span>
+                                    ${done ? '<span class="text-xs font-extrabold text-geria-greenDark">✓ Logrado</span>' : ''}
+                                </div>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-700">${t.q}</p>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    ${t.opts.map((opt, oi) => `
+                                        <button type="button" onclick="checkTaskAnswer(${modIdx}, ${i}, ${oi}, ${t.ans})"
+                                                class="px-3.5 py-2 rounded-xl border ${done && oi === t.ans ? 'bg-geria-green text-white border-geria-green' : 'bg-white hover:bg-blue-50 text-slate-800 border-slate-300'} text-xs font-bold transition">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                ${allCompleted ? `
+                    <div class="p-5 rounded-2xl bg-geria-green text-white text-center space-y-3">
+                        <h4 class="text-lg font-extrabold">${modIdx === 3 ? '¡Victoria! ¡Felicidades! Completaste los módulos del programa.' : `¡Módulo ${modIdx + 1} completado!`}</h4>
+                        <p class="text-xs text-emerald-100">${modIdx === 3 ? 'Tu Certificado Dorado y reporte en PDF se han preparado para ' + sessionState.email : 'El siguiente módulo se desbloqueará ahora.'}</p>
+                        <button type="button" onclick="finishModule(${modIdx})" class="px-6 py-3 rounded-2xl bg-white text-geria-navy font-extrabold text-sm shadow">
+                            Guardar OK y Continuar
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function checkTaskAnswer(modIdx, taskIdx, chosen, correct) {
+            if (chosen === correct) {
+                subTasksDone[taskIdx] = true;
+                renderModuleTasks(modIdx);
+            } else {
+                showToast('No pasa nada, intenta de nuevo con calma.');
+            }
+        }
+        window.checkTaskAnswer = checkTaskAnswer;
+
+        function markSubTask(modIdx, taskIdx) {
+            const inp = document.getElementById('private-memory-input');
+            if (inp) inp.value = '';
+            subTasksDone[taskIdx] = true;
+            renderModuleTasks(modIdx);
+        }
+        window.markSubTask = markSubTask;
+
+        function finishModule(modIdx) {
+            sessionState.completedModules[modIdx] = true;
+            savePrivateSession();
+            closeModal('module-game-modal');
+            if (modIdx === 3) {
+                showToast(`¡Felicidades ${sessionState.seniorName}! Certificado Dorado desbloqueado y enviado a ${sessionState.email}.`);
+            } else {
+                showToast(`¡Módulo ${modIdx + 1} completado con OK! Se desbloqueó el Módulo ${modIdx + 2}.`);
+            }
+        }
+        window.finishModule = finishModule;
+
+        // 5. PODCAST Y CONTACTO
+        function togglePodcastTranscript() {
+            const box = document.getElementById('podcast-transcript-box');
+            const lbl = document.getElementById('podcast-transcript-btn-label');
+            if (!box) return;
+            const hidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !hidden);
+            if (lbl) lbl.textContent = hidden ? 'Ocultar resumen del episodio' : 'Ver resumen y puntos clave del episodio';
+        }
+        window.togglePodcastTranscript = togglePodcastTranscript;
+
+        function togglePodcastSpeech() {
+            if (!('speechSynthesis' in window)) {
+                showToast('Tu navegador no soporta lectura de voz automática.');
+                return;
+            }
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                return;
+            }
+            const u = new SpeechSynthesisUtterance('Bienvenidos al podcast de GeriaVital. Cumplir años no significa dejar de aprender: gracias a la neuroplasticidad, nuestro cerebro sigue creando nuevas conexiones cuando practicamos ejercicios de memoria, atención y lenguaje desde casa.');
+            u.lang = 'es-MX';
+            u.rate = 0.96;
+            window.speechSynthesis.speak(u);
+        }
+        window.togglePodcastSpeech = togglePodcastSpeech;
+
+        function copyCommunityLink() {
+            const link = 'https://chat.whatsapp.com/FAhDaIAp5uk2Tu5tWrjjSi';
+            const tempInput = document.createElement('input');
+            tempInput.value = link;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('¡Enlace de la Comunidad GERIAVITAL copiado! Compártelo con tu familia.');
+            } catch (err) {
+                showToast('Enlace de comunidad listo: ' + link);
+            }
+            document.body.removeChild(tempInput);
+        }
+        window.copyCommunityLink = copyCommunityLink;
+
+        // VIDEO ANUNCIO RESPALDO NARRADO
+        const promoVideoScenes = [
+            { time: '00:00 / 00:59', pct: 12, text: 'A todos nos pasa. Entras a la cocina y, de pronto… olvidas a qué ibas.' },
+            { time: '00:08 / 00:59', pct: 25, text: 'Eso no significa que tu memoria se apague. Solo te está pidiendo un poco de ejercicio.' },
+            { time: '00:15 / 00:59', pct: 38, text: 'Al igual que el cuerpo, la mente necesita moverse para mantenerse ágil.' },
+            { time: '00:22 / 00:59', pct: 52, text: 'Descubre GeriaVital, tu consultorio virtual de estimulación cognitiva desde tu propio sillón.' },
+            { time: '00:34 / 00:59', pct: 68, text: 'Con actividades en español, quechua y aimara, conecta el ejercicio mental con nuestras costumbres.' },
+            { time: '00:45 / 00:59', pct: 84, text: 'Porque envejecer no es dejar de aprender. Es tener más vivencias para compartir.' },
+            { time: '00:53 / 00:59', pct: 100, text: 'Tu historia sigue viva. Con la guía adecuada, tu mente siempre tiene espacio para descubrir algo nuevo.' }
+        ];
+        let promoVideoPlaying = false;
+        let promoSceneIndex = 0;
+
+        function playPromoScene(idx) {
+            if (!promoVideoPlaying) return;
+            if (idx >= promoVideoScenes.length) {
+                promoVideoPlaying = false;
+                promoSceneIndex = 0;
+                const btn = document.getElementById('gv-video-play-btn');
+                if (btn) btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i>';
+                safeCreateIcons();
+                return;
+            }
+            const scene = promoVideoScenes[idx];
+            const cap = document.getElementById('gv-video-caption');
+            const tim = document.getElementById('gv-video-timer');
+            const prg = document.getElementById('gv-video-progress');
+            if (cap) cap.textContent = '«' + scene.text + '»';
+            if (tim) tim.textContent = scene.time;
+            if (prg) prg.style.width = scene.pct + '%';
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(scene.text);
+                u.lang = 'es-MX';
+                u.rate = 0.96;
+                u.onend = () => {
+                    if (promoVideoPlaying) {
+                        promoSceneIndex = idx + 1;
+                        playPromoScene(promoSceneIndex);
+                    }
+                };
+                window.speechSynthesis.speak(u);
+            } else {
+                setTimeout(() => {
+                    if (promoVideoPlaying) {
+                        promoSceneIndex = idx + 1;
+                        playPromoScene(promoSceneIndex);
+                    }
+                }, 4500);
+            }
+        }
+
+        function togglePromoVideoStage() {
+            const btn = document.getElementById('gv-video-play-btn');
+            if (promoVideoPlaying) {
+                promoVideoPlaying = false;
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                if (btn) btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i>';
+                safeCreateIcons();
+                return;
+            }
+            promoVideoPlaying = true;
+            if (btn) btn.innerHTML = '<i data-lucide="square" class="w-4 h-4"></i>';
+            safeCreateIcons();
+            playPromoScene(promoSceneIndex);
+        }
+        window.togglePromoVideoStage = togglePromoVideoStage;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPrivateSession();
+            selectPamphletTab('que-es');
+            safeCreateIcons();
+
+            const vid = document.getElementById('geriavital-promo-video');
+            if (vid) {
+                setTimeout(() => {
+                    if (vid.networkState === 3 || vid.readyState === 0) {
+                        vid.classList.add('hidden');
+                        const stage = document.getElementById('geriavital-video-stage');
+                        if (stage) stage.classList.remove('hidden');
+                        safeCreateIcons();
+                    }
+                }, 1200);
+            }
+        });
+    </script>
+</body>
+</html>
+</body></html>
